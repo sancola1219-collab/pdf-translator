@@ -1,0 +1,21 @@
+{
+  "name": "pdf-translator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.2",
+    "pdfjs-dist": "^4.10.38"
+  }
+}
