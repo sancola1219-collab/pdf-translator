@@ -1,5 +1,6 @@
 import { LANGS, createTranslator } from './translator.js';
 import { loadPdf, isScanned, processPage, assemblePdf } from './pdf-engine.js';
+import { buildPptx } from './pptx-export.js';
 
 const $ = (id) => document.getElementById(id);
 const srcSel = $('srcLang'), dstSel = $('dstLang');
@@ -28,6 +29,7 @@ $('cancelBtn').addEventListener('click', () => { state.cancelled = true; });
 $('resetBtn').addEventListener('click', () => location.reload());
 $('retryBtn').addEventListener('click', retryFailed);
 $('downloadBtn').addEventListener('click', download);
+$('downloadPptBtn').addEventListener('click', downloadPpt);
 
 function setProgress(done, total, failedCount) {
   $('barFill').style.width = `${Math.round((done / total) * 100)}%`;
@@ -117,4 +119,22 @@ function download() {
   a.download = `translated_${dstSel.value}.pdf`;
   a.click();
   URL.revokeObjectURL(a.href);
+}
+
+async function downloadPpt() {
+  const btn = $('downloadPptBtn');
+  btn.disabled = true; btn.textContent = 'PPT 產生中…';
+  try {
+    const blob = await buildPptx(state.pages.filter(Boolean));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `translated_${dstSel.value}.pptx`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    console.error(err);
+    alert('PPT 產生失敗，PDF 下載不受影響');
+  } finally {
+    btn.disabled = false; btn.textContent = '下載翻譯後 PPT（可編輯文字）';
+  }
 }
