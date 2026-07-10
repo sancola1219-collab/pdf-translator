@@ -52,7 +52,7 @@ processPage（修改）：
 
 ## 錯誤處理
 - PptxGenJS 生成中丟例外 → 提示「PPT 產生失敗，PDF 不受影響」
-- 翻譯失敗的頁（保留原文的頁）：底圖為原頁完整圖、無文字框（與 PDF 行為一致）
+- 翻譯失敗的頁（保留原文的頁）：沿用現有 identity-translate 後備路徑——底圖同樣擦除、文字框帶原文（仍可編輯，與 PDF 行為一致）
 
 ## 記憶體
 - cleanImage 以 JPEG dataURL（quality 0.85）保存，非第二份 canvas
